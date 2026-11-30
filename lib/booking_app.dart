@@ -10,7 +10,7 @@ class BookingApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      initialRoute: AppRoutes.homescreen, //  خليناها تبدأ بشاشة الـ Login
+      initialRoute: AppRoutes.loginscreen, //  خليناها تبدأ بشاشة الـ Login
       onGenerateRoute: AppRouter.onGenerateRoutes,
       theme: AppTheme.darkTheme,
       darkTheme: AppTheme.darkTheme,
