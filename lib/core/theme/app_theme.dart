@@ -65,7 +65,8 @@ class AppTheme {
             const EdgeInsets.symmetric(horizontal: 16, vertical: 15),
         hintStyle: const TextStyle(color: textSecondary, fontSize: 14),
         labelStyle: const TextStyle(color: textSecondary, fontSize: 14),
-        floatingLabelStyle: const TextStyle(color: accent, fontSize: 13),
+        floatingLabelStyle:
+            const TextStyle(color: Color(0xFF2EC4B6), fontSize: 13),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(14),
           borderSide: const BorderSide(color: border),
@@ -76,7 +77,7 @@ class AppTheme {
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(14),
-          borderSide: const BorderSide(color: accent, width: 1.6),
+          borderSide: const BorderSide(color: Color(0xFF2EC4B6), width: 1.6),
         ),
         errorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(14),

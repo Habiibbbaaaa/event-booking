@@ -1,12 +1,18 @@
+import 'package:booking/core/di/user_session_service.dart';
 import 'package:booking/core/networking/api_error_handler.dart';
 import 'package:booking/core/networking/api_result.dart';
+
 import 'package:booking/features/event_details/cubit/venue_model.dart';
 import 'package:dio/dio.dart';
 
 class EventDetailsRepo {
   final Dio _dio;
+  final UserSessionService _userSessionService;
 
-  EventDetailsRepo(this._dio);
+  EventDetailsRepo(
+    this._dio, {
+    UserSessionService? userSessionService,
+  }) : _userSessionService = userSessionService ?? UserSessionService();
 
   Future<ApiResult<List<VenueModel>>> getAvailableVenues({
     required String eventType,
@@ -50,9 +56,9 @@ class EventDetailsRepo {
     double pricePerHour = 0,
   }) async {
     try {
+      final uid = await _userSessionService.getUserUid();
       final formattedDate = date.toIso8601String().split('T')[0];
 
-      // حساب end_time من startTime (HH:mm:ss أو HH:mm) + duration بالساعات
       final parts = startTime.split(':');
       final startHour = int.tryParse(parts[0]) ?? 0;
       final startMinute = parts.length > 1 ? (int.tryParse(parts[1]) ?? 0) : 0;
@@ -72,6 +78,7 @@ class EventDetailsRepo {
           '${endDateTime.hour.toString().padLeft(2, '0')}:${endDateTime.minute.toString().padLeft(2, '0')}:00';
 
       final Map<String, dynamic> body = {
+        if (uid != null && uid.isNotEmpty) 'user_id': uid,
         'venue_id': venueId,
         'event_type_id': eventTypeId,
         'booking_date': formattedDate,
@@ -82,10 +89,6 @@ class EventDetailsRepo {
         'total_price': pricePerHour * duration,
         'status': 'confirmed',
       };
-
-      // if (eventTypeId != null) {
-      //   body['event_type_id'] = eventTypeId;
-      // }
 
       await _dio.post(
         '/rest/v1/bookings',

@@ -15,7 +15,13 @@ class RegisterRepo {
     try {
       final response = await _dio.post(
         ApiConstants.register,
-        data: registerModel.toJson(),
+        data: {
+          'email': registerModel.email,
+          'password': registerModel.password,
+          'data': {
+            'name': registerModel.name,
+          },
+        },
       );
 
       return Success(response.data);
